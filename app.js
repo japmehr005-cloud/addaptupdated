@@ -7,7 +7,7 @@ let currentCampaignData = null;
 // Translation Data
 const translations = {
     "en": {
-        "hero_title": "Making Facebook Ads Simple for Small Business",
+        "hero_title": "Making Ads Simple for Small Business",
         "hero_description": "Just tell us about your business in plain English, and we'll create professional Facebook ad campaigns for you. No marketing degree required!",
         "try_button": "Try Addapt Free",
         "ai_powered": "AI-Powered",
