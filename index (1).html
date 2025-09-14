@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Addapt - Smart Facebook Ads for Small Business</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Landing Page -->
+    <div id="landing-page" class="page">
+        <header class="header">
+            <div class="container flex items-center justify-between">
+                <h1 class="logo">Addapt</h1>
+                <div class="language-toggle">
+                    <button id="lang-en" class="btn btn--sm language-btn active">English</button>
+                    <button id="lang-hi" class="btn btn--sm language-btn">हिंदी</button>
+                </div>
+            </div>
+        </header>
+
+        <main class="hero-section">
+            <div class="container">
+                <div class="hero-content">
+                    <h1 id="hero-title" class="hero-title">Making Facebook Ads Simple for Small Business</h1>
+                    <p id="hero-description" class="hero-description">Just tell us about your business in plain English, and we'll create professional Facebook ad campaigns for you. No marketing degree required!</p>
+                    <button id="try-addapt-btn" class="btn btn--primary btn--lg">Try Addapt Free</button>
+                </div>
+                
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🤖</div>
+                        <h3 id="feature-ai" class="feature-title">AI-Powered</h3>
+                        <p class="feature-description">Advanced AI understands your business and creates targeted campaigns automatically.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">💰</div>
+                        <h3 id="feature-budget" class="feature-title">Budget Friendly</h3>
+                        <p class="feature-description">Start with any budget and maximize your return on ad spend.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📈</div>
+                        <h3 id="feature-results" class="feature-title">Real Results</h3>
+                        <p class="feature-description">Track real metrics and see actual customers from your campaigns.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Campaign Setup Page -->
+    <div id="setup-page" class="page hidden">
+        <header class="header">
+            <div class="container flex items-center justify-between">
+                <button id="back-to-home" class="btn btn--secondary">← Back</button>
+                <h1 class="logo">Addapt</h1>
+                <div class="language-toggle">
+                    <button id="lang-en-setup" class="btn btn--sm language-btn">English</button>
+                    <button id="lang-hi-setup" class="btn btn--sm language-btn">हिंदी</button>
+                </div>
+            </div>
+        </header>
+
+        <main class="setup-main">
+            <div class="container">
+                <div class="setup-content">
+                    <h1 id="setup-title" class="setup-title">Tell us about your business</h1>
+                    <p id="setup-subtitle" class="setup-subtitle">Describe what you want to advertise in plain English</p>
+                    
+                    <div class="chat-container">
+                        <div class="chat-messages" id="chat-messages">
+                            <div class="message bot-message">
+                                <span class="message-text" id="bot-welcome">Hi! Tell me about your business. For example: "I run a cafe in Delhi and want to promote our new coffee varieties with a budget of ₹5000"</span>
+                            </div>
+                        </div>
+                        
+                        <div class="chat-input-container">
+                            <textarea id="user-input" class="form-control chat-input" placeholder="Type your business description here..." rows="3"></textarea>
+                            <button id="send-message" class="btn btn--primary">Send</button>
+                        </div>
+                    </div>
+
+                    <!-- Campaign Review Form -->
+                    <div id="campaign-review" class="campaign-review hidden">
+                        <h2>Campaign Review</h2>
+                        <div class="review-grid">
+                            <div class="form-group">
+                                <label class="form-label">Business Type</label>
+                                <input id="review-business" type="text" class="form-control" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Location</label>
+                                <input id="review-location" type="text" class="form-control" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Budget (₹)</label>
+                                <input id="review-budget" type="text" class="form-control" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Duration (days)</label>
+                                <input id="review-duration" type="text" class="form-control" readonly>
+                            </div>
+                        </div>
+                        <div class="review-actions">
+                            <button id="create-campaign" class="btn btn--primary btn--lg">Create Campaign</button>
+                            <button id="edit-campaign" class="btn btn--secondary">Edit Details</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Dashboard Page -->
+    <div id="dashboard-page" class="page hidden">
+        <header class="header">
+            <div class="container flex items-center justify-between">
+                <h1 class="logo">Addapt</h1>
+                <div class="header-actions">
+                    <button id="new-campaign" class="btn btn--primary">New Campaign</button>
+                    <div class="language-toggle">
+                        <button id="lang-en-dash" class="btn btn--sm language-btn">English</button>
+                        <button id="lang-hi-dash" class="btn btn--sm language-btn">हिंदी</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="dashboard-main">
+            <div class="container">
+                <h1 id="dashboard-title" class="dashboard-title">Your Campaigns</h1>
+                
+                <!-- Metrics Cards -->
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <h3 id="metric-campaigns" class="metric-label">Active Campaigns</h3>
+                        <div id="total-campaigns" class="metric-value">2</div>
+                    </div>
+                    <div class="metric-card">
+                        <h3 id="metric-clicks" class="metric-label">Total Clicks</h3>
+                        <div id="total-clicks" class="metric-value">421</div>
+                    </div>
+                    <div class="metric-card">
+                        <h3 id="metric-impressions" class="metric-label">Impressions</h3>
+                        <div id="total-impressions" class="metric-value">15,600</div>
+                    </div>
+                    <div class="metric-card">
+                        <h3 id="metric-cost" class="metric-label">Total Spent</h3>
+                        <div id="total-cost" class="metric-value">₹359</div>
+                    </div>
+                </div>
+
+                <!-- Charts Section -->
+                <div class="charts-section">
+                    <div class="chart-card">
+                        <h3>Campaign Performance</h3>
+                        <div class="chart-container" style="position: relative; height: 300px;">
+                            <canvas id="performance-chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Campaign List -->
+                <div class="campaign-list">
+                    <h2>Active Campaigns</h2>
+                    <div id="campaigns-container" class="campaigns-grid"></div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Chatbot Widget -->
+        <div id="chatbot-widget" class="chatbot-widget">
+            <div id="chatbot-header" class="chatbot-header">
+                <span id="chatbot-title">Campaign Assistant</span>
+                <button id="chatbot-toggle" class="chatbot-toggle">−</button>
+            </div>
+            <div id="chatbot-body" class="chatbot-body">
+                <div id="chatbot-messages" class="chatbot-messages">
+                    <div class="chatbot-message bot">
+                        <span id="chatbot-welcome">Hi! Ask me about your campaign performance.</span>
+                    </div>
+                </div>
+                <div class="chatbot-input-container">
+                    <input id="chatbot-input" type="text" class="form-control" placeholder="Ask about your metrics...">
+                    <button id="chatbot-send" class="btn btn--primary btn--sm">Send</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
